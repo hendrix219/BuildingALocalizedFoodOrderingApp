@@ -103,7 +103,7 @@ extension AttributeDynamicLookup {
 The implementation of `RainbowText` uses these attributes by creating an [`AttributedString`][attributed-string] and calling a private `annotateRainbowColors(from:)` method to apply its color attributes. To create an `AttributedString` that uses custom attribute scopes, Caffé uses the [`init(localized:options:table:bundle:locale:comment:including:)`][attributed-string-init-including] initializer, passing the key path to the custom attribute name as the `including:` parameter:
 
 ``` swift
-init(_ localizedKey: StringLocalizationKey) {
+init(_ localizedKey: String.LocalizationValue) {
     attributedString = RainbowText.annotateRainbowColors(
         from: AttributedString(localized: localizedKey, including: \.caffeApp))
 }
@@ -140,10 +140,10 @@ In Spanish, the localized string in the `.strings` file uses the parameter reord
 
 When the automatic grammar engine inflects the generated string for Spanish, it pluralizes the food name, as it does in English. In Spanish, it also adjusts the adjective (`foodSizeSelection.localizedName`) to match the number of `quantity` and the grammatical gender of `food.localizedName`. For example, one small salad becomes "1 ensalada pequeña" in Spanish, while two small salads is "2 ensaladas pequeñas". In both cases, the grammar engine changes the adjective "pequeño" to match the feminine gender of "ensalada".
 
-In some languages, an app may need to provide part-of-speech information to the inflection engine. This happens in English, where the word "sandwich" is both a noun and a verb. In Spanish, the food size terms "grande" and "enorme" can be used as both adjectives and nouns. The inflection engine logs a warning when it encounters this type of ambiguity. To clarify intent, the inflection engine accepts a grammar markup that wraps the substitution with the syntax `^[…](grammar: {…})` and provides part-of-speech information. The following entry from the English strings file shows an example of this disambiguation:
+In some languages, an app may need to provide part-of-speech information to the inflection engine. This happens in English, where the words "sandwich" and "juice" are both a noun and a verb. In Spanish, the food size terms "grande" and "enorme" can be used as both adjectives and nouns. The inflection engine logs a warning when it encounters this type of ambiguity. To clarify intent, the inflection engine accepts a grammar markup that wraps the substitution with the syntax `^[…](morphology: {…})` and provides part-of-speech information. The following entry from the English strings file shows an example of this disambiguation:
 
 ``` other
-"Add ^[%lld %@ %@](inflect: true) to your order" = "Add ^[%lld %@ ^[%@](grammar: { partOfSpeech: \"noun\" })](inflect: true) to your order";
+"Add ^[%lld %@ %@](inflect: true) to your order" = "Add ^[%lld %@ ^[%@](morphology: { partOfSpeech: \"noun\" })](inflect: true) to your order";
 ```
 
 [list-format-style]:https://developer.apple.com/documentation/foundation/listformatstyle
@@ -159,7 +159,7 @@ In some languages, an app may need to provide part-of-speech information to the 
 [date-format-style-attributed]:https://developer.apple.com/documentation/foundation/date/formatstyle/3796283-attributed
 [attributed-string]:https://developer.apple.com/documentation/foundation/attributedstring
 [attributed-string-attribute-scopes-foundation-datefield]:https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/3796121-datefield
-[attributed-string-init-including]:https://developer.apple.com/documentation/foundation/attributedstring/3802291-init
+[attributed-string-init-including]:https://developer.apple.com/documentation/foundation/attributedstring/3867591-init
 [attribute-scopes]:https://developer.apple.com/documentation/foundation/attributescopes
 [codable-attributed-string-key]:https://developer.apple.com/documentation/foundation/codableattributedstringkey
 [attributed-string-attribute-scopes]:https://developer.apple.com/documentation/foundation/attributescopes

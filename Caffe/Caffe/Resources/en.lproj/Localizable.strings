@@ -38,14 +38,14 @@ Localization strings for English.
 "Quantity" = "Quantity";
 
 // Add to order button
-"Add ^[%lld %@ %@](inflect: true) to your order" = "Add ^[%lld %@ ^[%@](grammar: { partOfSpeech: \"noun\" })](inflect: true) to your order";
+"Add ^[%lld %@ %@](inflect: true) to your order" = "Add ^[%lld %@ ^[%@](morphology: { partOfSpeech: \"noun\" })](inflect: true) to your order";
 
 // Order Button
 "Order ^[%lld item](inflect: true) for %@" = "Order ^[%lld item](inflect: true) for %@";
 
 // Receipt
 "Receipt" = "Receipt";
-"^[%lld %@ %@](inflect: true)" = "^[%lld %@ %@](inflect: true)";
+"^[%lld %@ %@](inflect: true)" = "^[%lld %@ ^[%@](morphology: { partOfSpeech: \"noun\" })](inflect: true)";
 "Tip" = "Tip";
 "Amount" = "Amount";
 "Total" = "Total";

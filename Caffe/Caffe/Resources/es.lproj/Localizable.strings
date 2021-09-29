@@ -38,14 +38,14 @@ Localization files for Spanish.
 "Quantity" = "Cantidad";
 
 // Add to order button
-"Add ^[%lld %@ %@](inflect: true) to your order" = "Añadir ^[%1$lld %3$@ ^[%2$@](grammar: { partOfSpeech: \"adjective\" })](inflect: true) a tu pedido";
+"Add ^[%lld %@ %@](inflect: true) to your order" = "Añadir ^[%1$lld %3$@ ^[%2$@](morphology: { partOfSpeech: \"adjective\" })](inflect: true) a tu pedido";
 
 // Order Button
 "Order ^[%lld item](inflect: true) for %@" = "Pedir ^[%lld artículo](inflect: true) por %@";
 
 // Receipt
 "Receipt" = "Recibo";
-"^[%lld %@ %@](inflect: true)" = "^[%1$lld %3$@ ^[%2$@](grammar: { partOfSpeech: \"adjective\" })](inflect: true)";
+"^[%lld %@ %@](inflect: true)" = "^[%1$lld %3$@ ^[%2$@](morphology: { partOfSpeech: \"adjective\" })](inflect: true)";
 "Tip" = "Propina";
 "Amount" = "Cantidad";
 "Total" = "Total";

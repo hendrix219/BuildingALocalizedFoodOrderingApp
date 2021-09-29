@@ -44,7 +44,7 @@ struct RainbowText: View {
         self.attributedString = RainbowText.annotateRainbowColors(from: attributedString)
     }
 
-    init(_ localizedKey: StringLocalizationKey) {
+    init(_ localizedKey: String.LocalizationValue) {
         attributedString = RainbowText.annotateRainbowColors(
             from: AttributedString(localized: localizedKey, including: \.caffeApp))
     }
@@ -107,7 +107,7 @@ struct RainbowText_Previews: PreviewProvider {
     static var previews: some View {
         guard let previewText = try? AttributedString(markdown: "Some ^[rainbow](rainbow: 'fun') text.",
                                                       including: \.caffeApp) else {
-            return RainbowText("Couldn't load the preview text.")
+            return RainbowText(withAttributedString: "Couldn't load the preview text.")
         }
         return RainbowText(withAttributedString: previewText)
     }

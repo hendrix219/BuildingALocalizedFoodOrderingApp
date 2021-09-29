@@ -13,9 +13,8 @@ struct OrderButtonStyle: PrimitiveButtonStyle {
             configuration.label
                 .frame(maxWidth: .infinity)
         }
-        .buttonStyle(BorderedButtonStyle())
+        .buttonStyle(.borderedProminent)
         .controlSize(.large)
-        .controlProminence(.increased)
     }
 }
 
